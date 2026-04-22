@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for both listeners and artists",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["listener", "artist"] },
+        "followedArtists": { "type": "array", "items": { "type": "number" } },
+        "likedArtists": { "type": "array", "items": { "type": "number" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "ArtistFollow": {
+        "title": "Artist Follow",
+        "description": "Relationship between a user and a followed artist",
+        "type": "object",
+        "properties": {
+            "userId": { "type": "string" },
+            "artistId": { "type": "number" },
+            "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["userId", "artistId"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Custom user music playlist",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "userId": { "type": "string" },
+        "songIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "userId", "songIds"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System notification for the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["release", "event", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "read"]
+    },
+    "ForumCategory": {
+      "title": "Forum Category",
+      "description": "Broad category for forum threads",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "ForumThread": {
+      "title": "Forum Thread",
+      "description": "Discussion topic within a category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "replyCount": { "type": "number" }
+      },
+      "required": ["id", "categoryId", "authorId", "title", "content"]
+    },
+    "ForumPost": {
+      "title": "Forum Post",
+      "description": "Reply within a forum thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "threadId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadId", "authorId", "content"]
+    },
+    "VirtualConcert": {
+      "title": "Virtual Concert",
+      "description": "Interactive online music event",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "artistId": { "type": "number" },
+        "artistName": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "ended"] },
+        "streamUrl": { "type": "string" },
+        "merch": { "type": "array", "items": { "type": "object" } }
+      },
+      "required": ["id", "title", "artistId", "startTime", "status"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Live chat message during virtual concerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "concertId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "concertId", "authorId", "content"]
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "Definition of an achievement badge",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "requirement": { "type": "string" }
+      },
+      "required": ["id", "name", "icon"]
+    },
+    "UserBadge": {
+      "title": "User Badge",
+      "description": "Badge earned by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "badgeId"]
+    },
+    "PhysicalEvent": {
+      "title": "Physical Event",
+      "description": "An offline concert event",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "artistId": { "type": "number" },
+        "price": { "type": "number" },
+        "totalTickets": { "type": "number" },
+        "soldTickets": { "type": "number" }
+      },
+      "required": ["id", "title", "date", "location", "artistId", "price"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "An event ticket owned by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "userId": { "type": "string" },
+        "purchaseDate": { "type": "string", "format": "date-time" },
+        "qrCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["valid", "used", "cancelled"] }
+      },
+      "required": ["id", "eventId", "userId", "purchaseDate", "status"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A private chat session between artists",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "unreadBy": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds"]
+    },
+    "PrivateMessage": {
+      "title": "Private Message",
+      "description": "A single direct message in a conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "content": { "type": "string" },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderId", "participantIds", "content"]
+    },
+    "ArtistStats": {
+      "title": "Artist Stats",
+      "description": "Global statistics for an artist",
+      "type": "object",
+      "properties": {
+        "likesCount": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "/users/{userId}/following/{artistId}": {
+      "schema": "ArtistFollow",
+      "description": "Subcollection for followed artists per user"
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": "Playlist",
+      "description": "User custom playlists"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    },
+    "/users/{userId}/badges/{badgeId}": {
+      "schema": "UserBadge",
+      "description": "Earned badges for a user"
+    },
+    "/users/{userId}/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Tickets purchased by the user"
+    },
+    "/forum_categories/{categoryId}": {
+      "schema": "ForumCategory",
+      "description": "Forum categories"
+    },
+    "/forum_threads/{threadId}": {
+      "schema": "ForumThread",
+      "description": "Forum discussion topics"
+    },
+    "/forum_threads/{threadId}/posts/{postId}": {
+      "schema": "ForumPost",
+      "description": "Posts within a forum thread"
+    },
+    "/virtual_concerts/{concertId}": {
+      "schema": "VirtualConcert",
+      "description": "Interactive online events"
+    },
+    "/virtual_concerts/{concertId}/chat/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Live chat messages for a concert"
+    },
+    "/badges/{badgeId}": {
+      "schema": "Badge",
+      "description": "Global badge definitions"
+    },
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Private direct messages between artists"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "PrivateMessage",
+      "description": "Messages within a conversation"
+    },
+    "/artist_stats/{artistId}": {
+      "schema": "ArtistStats",
+      "description": "Global stats like likesCount"
+    },
+    "/users/{userId}/likes/{artistId}": {
+      "schema": { "type": "object", "properties": { "at": { "type": "string", "format": "date-time" } } },
+      "description": "User's personal liked artists"
+    }
+  }
+}

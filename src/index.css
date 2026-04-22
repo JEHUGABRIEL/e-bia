@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Anton&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ── Palette E-Bia ── */
+  --color-primary:       #C49A2C;
+  --color-primary-dark:  #A07D20;
+  --color-primary-light: #E8B93C;
+  --color-secondary:     #2C3E50;
+  --color-accent:        #E8B93C;
+  --color-surface-light: #F8F5F0;
+  --color-surface-dark:  #080808;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased transition-colors duration-300 min-h-screen;
+    background-color: var(--color-surface-light);
+    color: #1A1410;
+    background-attachment: fixed;
+  }
+
+  /* ── Light mode ── */
+  body {
+    background-image:
+      radial-gradient(at 0% 0%,   rgba(196, 154, 44, 0.05) 0px, transparent 55%),
+      radial-gradient(at 100% 0%, rgba(196, 154, 44, 0.03) 0px, transparent 55%);
+  }
+
+  /* ── Dark mode — noir profond ── */
+  .dark body {
+    background-color: #080808;
+    color: #F0EDE8;
+    background-image: none;
+  }
+
+  /* Inputs et textareas — toujours lisibles */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color: #F0EDE8;
+    background-color: #1A1A1A;
+    border-color: #2A2A2A;
+  }
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #555555;
+  }
+
+  /* Bordures */
+  * { border-color: #E5E0D5; }
+  .dark * { border-color: #1E1E1E; }
+}
